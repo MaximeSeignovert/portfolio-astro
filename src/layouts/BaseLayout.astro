@@ -18,6 +18,9 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href
 const ogImage = new URL(image, Astro.site ?? SITE.url).href
 
+// GoatCounter (analytics sans cookies)
+const GOATCOUNTER_URL = 'https://stats.seignovm.fr'
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -98,6 +101,14 @@ const websiteSchema = {
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
+
+    <!-- GoatCounter — analytics respectueux de la vie privée (sans cookies) -->
+    <script
+      is:inline
+      data-goatcounter={`${GOATCOUNTER_URL}/count`}
+      async
+      src={`${GOATCOUNTER_URL}/count.js`}
+    ></script>
   </head>
   <body class="bg-background text-foreground antialiased">
     <a
